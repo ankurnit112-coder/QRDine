@@ -1,0 +1,168 @@
+
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Button } from '../components/ui/button';
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '../utils';
+import { Check, Star, Building, Minus } from 'lucide-react';
+import { Switch } from '../components/ui/switch';
+import { Label } from '../components/ui/label';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "../components/ui/accordion"
+
+const plans = {
+  monthly: [
+    {
+      name: 'Starter',
+      price: '$29',
+      billing: '/ month',
+      description: 'For small cafes and food trucks just getting started.',
+      features: [
+        'Up to 500 Orders / Month',
+        'Digital Menu',
+        'QR Code Generation',
+        'Basic Analytics',
+        'Email Support',
+      ],
+      isPopular: false,
+    },
+    {
+      name: 'Pro',
+      price: '$79',
+      billing: '/ month',
+      description: 'For growing restaurants that need more power and features.',
+      features: [
+        'Unlimited Orders',
+        'Advanced Menu Management',
+        'Real-time Order Dashboard',
+        'Sales Analytics',
+        'Payment Integration',
+        'Priority Support',
+      ],
+      isPopular: true,
+    },
+    {
+      name: 'Enterprise',
+      price: 'Custom',
+      billing: '',
+      description: 'For large chains or franchises with custom requirements.',
+      features: [
+        'Everything in Pro',
+        'Multi-location Management',
+        'Custom Branding & Features',
+        'Dedicated Account Manager',
+        'API Access',
+        'On-site Training',
+      ],
+      isPopular: false,
+    },
+  ],
+  yearly: [
+    {
+      name: 'Starter',
+      price: '$290',
+      billing: '/ year',
+      description: 'For small cafes and food trucks just getting started.',
+      features: [
+        'Up to 500 Orders / Month',
+        'Digital Menu',
+        'QR Code Generation',
+        'Basic Analytics',
+        'Email Support',
+      ],
+      isPopular: false,
+    },
+    {
+      name: 'Pro',
+      price: '$790',
+      billing: '/ year',
+      description: 'For growing restaurants that need more power and features.',
+      features: [
+        'Unlimited Orders',
+        'Advanced Menu Management',
+        'Real-time Order Dashboard',
+        'Sales Analytics',
+        'Payment Integration',
+        'Priority Support',
+      ],
+      isPopular: true,
+    },
+    {
+      name: 'Enterprise',
+      price: 'Custom',
+      billing: '',
+      description: 'For large chains or franchises with custom requirements.',
+      features: [
+        'Everything in Pro',
+        'Multi-location Management',
+        'Custom Branding & Features',
+        'Dedicated Account Manager',
+        'API Access',
+        'On-site Training',
+      ],
+      isPopular: false,
+    },
+  ],
+};
+
+const featureComparison = [
+  { feature: 'Monthly Orders', starter: '500', pro: 'Unlimited', enterprise: 'Unlimited' },
+  { feature: 'Digital Menu', starter: <Check className="w-5 h-5 text-red-500 mx-auto" />, pro: <Check className="w-5 h-5 text-red-500 mx-auto" />, enterprise: <Check className="w-5 h-5 text-red-500 mx-auto" /> },
+  { feature: 'QR Code Generation', starter: <Check className="w-5 h-5 text-red-500 mx-auto" />, pro: <Check className="w-5 h-5 text-red-500 mx-auto" />, enterprise: <Check className="w-5 h-5 text-red-500 mx-auto" /> },
+  { feature: 'Basic Analytics', starter: <Check className="w-5 h-5 text-red-500 mx-auto" />, pro: <Check className="w-5 h-5 text-red-500 mx-auto" />, enterprise: <Check className="w-5 h-5 text-red-500 mx-auto" /> },
+  { feature: 'Real-time Order Dashboard', starter: <Minus className="w-5 h-5 text-gray-400 mx-auto" />, pro: <Check className="w-5 h-5 text-red-500 mx-auto" />, enterprise: <Check className="w-5 h-5 text-red-500 mx-auto" /> },
+  { feature: 'Payment Integration', starter: <Minus className="w-5 h-5 text-gray-400 mx-auto" />, pro: <Check className="w-5 h-5 text-red-500 mx-auto" />, enterprise: <Check className="w-5 h-5 text-red-500 mx-auto" /> },
+  { feature: 'Multi-location Management', starter: <Minus className="w-5 h-5 text-gray-400 mx-auto" />, pro: <Minus className="w-5 h-5 text-gray-400 mx-auto" />, enterprise: <Check className="w-5 h-5 text-red-500 mx-auto" /> },
+  { feature: 'Dedicated Account Manager', starter: <Minus className="w-5 h-5 text-gray-400 mx-auto" />, pro: <Minus className="w-5 h-5 text-gray-400 mx-auto" />, enterprise: <Check className="w-5 h-5 text-red-500 mx-auto" /> },
+  { feature: 'API Access', starter: <Minus className="w-5 h-5 text-gray-400 mx-auto" />, pro: <Minus className="w-5 h-5 text-gray-400 mx-auto" />, enterprise: <Check className="w-5 h-5 text-red-500 mx-auto" /> },
+];
+
+const faqs = [
+  {
+    question: "Is there a setup fee?",
+    answer: "No, there are absolutely no setup fees on any of our plans. We also offer free support to get your menu and restaurant configured on our platform."
+  },
+  {
+    question: "Can I change my plan later?",
+    answer: "Yes, you can upgrade or downgrade your plan at any time from your account dashboard. Changes will be prorated."
+  },
+  {
+    question: "What payment methods do you accept?",
+    answer: "We accept all major credit cards, including Visa, Mastercard, and American Express. For Enterprise plans, we also support bank transfers."
+  },
+  {
+    question: "Do I need any special hardware?",
+    answer: "No special hardware is required! QRDine works on any modern smartphone, tablet, or computer with a web browser. You can use your existing devices to manage orders."
+  }
+];
+
+const PricingCard = ({ plan, isYearly }) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+      viewport={{ once: true }}
+      className={`relative bg-white p-8 rounded-2xl shadow-lg flex flex-col ${plan.isPopular ? 'border-2 border-red-500' : ''}`}
+    >
+      {plan.isPopular && (
+        <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+          MOST POPULAR
+        </div>
+      )}
+      <div className="flex-grow">
+        <h3 className="text-2xl font-bold text-gray-900 mb-2">{plan.name}</h3>
+        <p className="text-gray-600 mb-6">{plan.description}</p>
+        <div className="mb-6">
+          <span className="text-5xl font-extrabold">{plan.price}</span>
+          <span className="text-gray-500">{plan.billing}</span>
+        </div>
+        <ul className="space-y-4">
+          {plan.features.map((feature) => (
+            <li key={feature} className="flex items-start gap-3">
+              <Check className="w-5 h-5 text-red-500 mt-1 flex-shrink-0" />
+              <span>{feature}</span>

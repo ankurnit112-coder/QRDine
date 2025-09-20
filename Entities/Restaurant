@@ -1,0 +1,56 @@
+{
+  "name": "Restaurant",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Restaurant name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Restaurant description"
+    },
+    "address": {
+      "type": "string",
+      "description": "Restaurant address"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Contact phone number"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Restaurant image URL"
+    },
+    "cuisine_type": {
+      "type": "string",
+      "enum": [
+        "italian",
+        "chinese",
+        "mexican",
+        "american",
+        "indian",
+        "japanese",
+        "mediterranean",
+        "thai",
+        "french",
+        "other"
+      ],
+      "description": "Type of cuisine"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether restaurant is currently active"
+    },
+    "qr_code_url": {
+      "type": "string",
+      "description": "Generated QR code for the restaurant"
+    }
+  },
+  "required": [
+    "name",
+    "address",
+    "phone"
+  ]
+}

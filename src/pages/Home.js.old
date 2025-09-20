@@ -1,0 +1,249 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import { Button } from "../components/ui/button";
+import { 
+  ArrowRight,
+  Smartphone,
+  Zap,
+  BarChart2,
+  QrCode
+} from "lucide-react";
+import { motion } from "framer-motion";
+            
+            {/* Right Side: Glassmorphic Cards */}
+            <motion.div 
+              className="relative hidden lg:block"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+            >
+              <div className="relative w-full aspect-square max-w-md mx-auto">
+                {/* Main Card */}
+                <motion.div 
+                  className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[80%] aspect-video bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl p-6 shadow-2xl glassmorphic"
+                  initial={{ rotate: -5, scale: 0.9 }}
+                  animate={{ rotate: 0, scale: 1 }}
+                  transition={{ duration: 0.8 }}
+                >
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 bg-red-600 rounded-xl flex items-center justify-center">
+                      <QrCode className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-lg">Scan to Order</h3>
+                      <p className="text-sm text-gray-300">Your Menu, Instantly</p>
+                    </div>
+                  </div>
+                  <div className="w-full h-1.5 bg-gray-600/50 rounded-full mt-8 mb-3">
+                    <div className="w-3/4 h-1.5 bg-red-500 rounded-full"></div>
+                  </div>
+                  <div className="w-2/3 h-1.5 bg-gray-600/50 rounded-full"></div>
+
+                  {/* Floating Feature Cards */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.6 }}
+                    className="absolute -top-12 right-8 glassmorphic rounded-xl p-4 shadow-xl"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 bg-red-600/20 rounded-lg flex items-center justify-center">
+                        <Smartphone className="w-5 h-5 text-red-500" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-sm">Easy Ordering</h3>
+                        <p className="text-xs text-gray-300">Order with a tap</p>
+                      </div>
+                    </div>
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.8 }}
+                    className="absolute top-1/2 -right-12 glassmorphic rounded-xl p-4 shadow-xl"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 bg-red-600/20 rounded-lg flex items-center justify-center">
+                        <Zap className="w-5 h-5 text-red-500" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-sm">Instant Updates</h3>
+                        <p className="text-xs text-gray-300">Real-time tracking</p>
+                      </div>
+                    </div>
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 1 }}
+                    className="absolute -bottom-8 left-8 glassmorphic rounded-xl p-4 shadow-xl"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 bg-red-600/20 rounded-lg flex items-center justify-center">
+                        <BarChart2 className="w-5 h-5 text-red-500" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-sm">Smart Analytics</h3>
+                        <p className="text-xs text-gray-300">Data-driven insights</p>
+                      </div>
+                    </div>
+                  </motion.div>
+                </motion.div> "../components/ui/button";
+import { 
+  ArrowRight,
+  Smartphone,
+  Zap,
+  BarChart2,
+  QrCode
+} from "lucide-react";
+import { motion } from "framer-motion";
+
+export default function Home() {
+  const features = [
+    {
+      icon: Smartphone,
+      title: "Seamless Ordering",
+      description: "Customers browse and order directly from their device.",
+      delay: 0.2
+    },
+    {
+      icon: Zap,
+      title: "Instant Updates",
+      description: "Orders are sent instantly to your kitchen for faster service.",
+      delay: 0.3
+    },
+    {
+      icon: BarChart2,
+      title: "Sales Analytics",
+      description: "Gain insights on your most popular items and peak hours.",
+      delay: 0.4
+    },
+    {
+      icon: QrCode,
+      title: "QR Code Integration",
+      description: "Generate unique QR codes for each table.",
+      delay: 0.5
+    }
+  ];
+
+  return (
+    <div className="relative w-full min-h-screen overflow-hidden bg-gray-900 text-white flex items-center">
+      {/* Background Image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center opacity-20 ken-burns"
+        style={{backgroundImage: "url('/images/hero-bg.svg')"}}
+      ></div>
+      {/* Radial Gradient Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/80 to-transparent"></div>
+      
+      {/* Main Content */}
+      <main className="relative w-full py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left Side: Text Content */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="space-y-8 text-center lg:text-left"
+            >
+              <motion.div 
+                className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-2 rounded-full text-sm font-medium"
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.2 }}
+              >
+                <Zap className="w-4 h-4 text-red-400" />
+                The Future of Dining is Here
+              </motion.div>
+              <h1 className="text-5xl lg:text-7xl font-extrabold tracking-tight">
+                Elevate Your Restaurant with{" "}
+                <span className="bg-gradient-to-r from-red-500 to-red-600 bg-clip-text text-transparent">
+                  QR Dine
+                </span>
+              </h1>
+              <p className="text-lg text-gray-300 max-w-lg">
+                Transform your tables into ordering hubs. A seamless, modern, and efficient QR code ordering system for restaurants of all sizes.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                <Button 
+                  asChild
+                  size="lg"
+                  className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 shadow-lg shadow-red-600/20 px-8 py-4 text-lg font-semibold"
+                >
+                  <Link to="/pricing" className="flex items-center">
+                    View Pricing
+                    <ArrowRight className="w-5 h-5 ml-2" />
+                  </Link>
+                </Button>
+                <Button 
+                  asChild
+                  variant="outline" 
+                  size="lg"
+                  className="px-8 py-4 text-lg border-white/20 bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white"
+                >
+                  <Link to="/services">
+                    Our Services
+                  </Link>
+                </Button>
+              </div>
+              
+              {/* Feature Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-12">
+                {features.map((feature) => (
+                  <motion.div
+                    key={feature.title}
+                    className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-4 flex items-center gap-3"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: feature.delay }}
+                  >
+                    <div className="w-10 h-10 bg-red-600/20 rounded-lg flex items-center justify-center">
+                      <feature.icon className="w-5 h-5 text-red-500" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold">{feature.title}</h3>
+                      <p className="text-sm text-gray-400">{feature.description}</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>            {/* Right Side: Glassmorphic Cards */}
+            <motion.div 
+              className="relative hidden lg:block"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+            >
+              <div className="relative w-full aspect-square max-w-md mx-auto">
+                {/* Main Card */}
+                <motion.div 
+                  className="absolute top-1/2 left-1/2 w-[80%] aspect-video bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl p-6 shadow-2xl"
+                  initial={{ x: "-50%", y: "-50%", rotate: 0 }}
+                  animate={{ rotate: 4 }}
+                  transition={{ type: "spring", stiffness: 100 }}
+                >
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 bg-red-600 rounded-xl flex items-center justify-center">
+                      <QrCode className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-lg">Scan to Order</h3>
+                      <p className="text-sm text-gray-300">Your Menu, Instantly</p>
+                    </div>
+                  </div>
+                  <div className="w-full h-1.5 bg-gray-600/50 rounded-full mt-8 mb-3">
+                    <div className="w-3/4 h-1.5 bg-red-500 rounded-full"></div>
+                  </div>
+                  <div className="w-2/3 h-1.5 bg-gray-600/50 rounded-full"></div>
+                </motion.div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}

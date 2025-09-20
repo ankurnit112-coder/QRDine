@@ -1,0 +1,132 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import { Button } from "../components/ui/button";
+import { 
+  ArrowRight,
+  Smartphone,
+  Zap,
+  BarChart2,
+  QrCode
+} from "lucide-react";
+import { motion } from "framer-motion";
+
+const Home = () => {
+  const features = [
+    {
+      icon: Zap,
+      title: "The Future of Dining is Here",
+      description: "",
+      position: { top: "10%", right: "20%" }
+    },
+    {
+      icon: Smartphone,
+      title: "Seamless Ordering",
+      description: "",
+      position: { top: "25%", right: "35%" }
+    },
+    {
+      icon: QrCode,
+      title: "Scan to Order",
+      description: "Your Menu, Instantly",
+      position: { top: "40%", right: "25%" }
+    },
+    {
+      icon: Zap,
+      title: "Instant Updates",
+      description: "",
+      position: { top: "55%", right: "30%" }
+    },
+    {
+      icon: BarChart2,
+      title: "Sales Analytics",
+      description: "",
+      position: { top: "70%", right: "40%" }
+    }
+  ];
+
+  return (
+    <div className="relative min-h-screen bg-[#0B0F17] text-white overflow-hidden">
+      {/* Background Pattern */}
+      <div 
+        className="absolute inset-0 bg-center opacity-10" 
+        style={{ backgroundImage: "url('./images/hero-bg.svg')" }}
+      />
+      
+      <main className="relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 lg:pt-32">
+          <div className="relative grid lg:grid-cols-2 gap-12 items-center">
+            {/* Floating Feature Cards */}
+            <div className="relative h-[600px] order-2 lg:order-1">
+              {features.map((feature, index) => (
+                <motion.div
+                  key={feature.title}
+                  initial={{ opacity: 0, x: -50 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.2 }}
+                  className="absolute flex items-center gap-3 bg-[#1a1f2d]/80 backdrop-blur-sm border border-white/10 p-4 rounded-2xl"
+                  style={{
+                    top: feature.position.top,
+                    right: feature.position.right,
+                    zIndex: 20
+                  }}
+                >
+                  <div className="w-10 h-10 bg-red-600/20 rounded-xl flex items-center justify-center">
+                    <feature.icon className="w-5 h-5 text-red-500" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-sm whitespace-nowrap">{feature.title}</h3>
+                    {feature.description && (
+                      <p className="text-xs text-gray-400">{feature.description}</p>
+                    )}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Main Content */}
+            <div className="space-y-8 relative z-10 order-1 lg:order-2">
+              <motion.h1 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="text-5xl lg:text-7xl font-bold tracking-tight"
+              >
+                Elevate Your Restaurant with <span className="text-red-500">QR Dine</span>
+              </motion.h1>
+              
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="text-lg text-gray-400"
+              >
+                Transform your tables into ordering hubs. A seamless, modern, and efficient QR code ordering system for restaurants of all sizes.
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+                className="flex flex-col sm:flex-row gap-4"
+              >
+                <Button size="lg" className="bg-red-600 hover:bg-red-700 text-white w-full sm:w-auto" asChild>
+                  <Link to="/pricing">
+                    View Pricing
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Link>
+                </Button>
+                <Button size="lg" variant="outline" className="border-gray-700 text-white hover:bg-gray-800 w-full sm:w-auto" asChild>
+                  <Link to="/services">
+                    Our Services
+                  </Link>
+                </Button>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export default Home;

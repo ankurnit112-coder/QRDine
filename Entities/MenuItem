@@ -1,0 +1,56 @@
+{
+  "name": "MenuItem",
+  "type": "object",
+  "properties": {
+    "restaurant_id": {
+      "type": "string",
+      "description": "ID of the restaurant this item belongs to"
+    },
+    "name": {
+      "type": "string",
+      "description": "Menu item name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Item description"
+    },
+    "price": {
+      "type": "number",
+      "description": "Item price"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "appetizer",
+        "main_course",
+        "dessert",
+        "beverage",
+        "salad",
+        "soup"
+      ],
+      "description": "Menu category"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Item image URL"
+    },
+    "is_available": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether item is currently available"
+    },
+    "dietary_info": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "vegetarian",
+          "vegan",
+          "gluten_free",
+          "dairy_free",
+          "spicy"
+        ]
+      },
+      "description": "Dietary information"
+    }
+ 

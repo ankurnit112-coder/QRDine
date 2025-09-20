@@ -1,0 +1,52 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary-red: #DC2626;
+  --primary-red-dark: #B91C1C;
+  --primary-red-light: #FEE2E2;
+  --accent-orange: #EA580C;
+}
+
+@layer base {
+  * {
+    @apply border-gray-200 dark:border-gray-800;
+  }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    @apply bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-50;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.ken-burns {
+  animation: ken-burns 20s ease-in-out infinite alternate;
+}
+
+.glassmorphic {
+  @apply bg-white/10 backdrop-blur-sm border border-white/20;
+}
+
+.glassmorphic-dark {
+  @apply bg-gray-900/80 backdrop-blur-sm border border-white/10;
+}
+
+.ken-burns {
+  animation: ken-burns 20s ease-in-out infinite alternate;
+}
+
+@keyframes ken-burns {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.1) translate(-2%, 2%);
+  }
+}
